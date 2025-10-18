@@ -1,0 +1,38 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: platformadmin
+rules:
+- apiGroups:
+  - "" # Core API Group
+  - "apps"
+  - "extensions"
+  - "batch"
+  - "policy"
+  - "rbac.authorization.k8s.io"
+  - "networking.k8s.io"
+  resources:
+  - "pods"
+  - "pods/log"
+  - "pods/exec"
+  - "deployments"
+  - "services"
+  - "configmaps"
+  - "ingresses"
+  - "cronjobs"
+  - "roles"
+  - "rolebindings"
+  - "clusterroles"
+  - "clusterrolebindings"
+  # OMIT "secrets" from this list
+  verbs:
+  - "*"
+- apiGroups:
+  - ""
+  resources:
+  - "namespaces"
+  verbs:
+  - "get"
+  - "list"
+  - "watch"
+  - "create"
